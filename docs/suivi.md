@@ -21,9 +21,9 @@ L'avancement détaillé des tâches se trouve aussi dans les issues et les miles
 
 ## Où on en est
 
-**Sprint en cours :** aucun, le sprint 1 n'a pas commencé.
+**Sprint en cours :** sprint 1.
 
-**Prochaine action :** mettre en place le projet (front + back).
+**Prochaine action :** Créer un créneau.
 
 ---
 
@@ -33,11 +33,11 @@ L'avancement détaillé des tâches se trouve aussi dans les issues et les miles
 Chaque ligne cochable correspond à une issue GitHub. Le numéro de règle renvoie au cahier des charges.
 
 ### Sprint 1 – A. Créneaux (P1)
-État : à faire
+État : en cours
 
-- [ ] Mettre en place le projet (front + back) — Qui :
-- [ ] Ajouter la vérification automatique des tests (GitHub Actions), puis activer « Require status checks to pass » sur `main` — Qui :
-- [ ] Créer un créneau (règles 4, 5) — Qui :
+- [X] Mettre en place le projet (front + back) — Qui : Adem
+- [X] Ajouter la vérification automatique des tests (GitHub Actions), puis activer « Require status checks to pass » sur `main` — Qui : Hamza
+- [ ] Créer un créneau (règles 4, 5) — Qui : Hamza
 - [ ] Afficher la liste des créneaux — Qui :
 
 ### Sprint 2 – A. Créneaux (P1)
