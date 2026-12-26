@@ -131,6 +131,8 @@ Chaque ligne cochable correspond à une issue GitHub. Le numéro de règle renvo
 - **24/12/2026** – `main` protégée : pull request obligatoire, 2 approbations, approbations annulées si le code change, conversations résolues avant fusion. *Raison : chacun doit relire et comprendre tout le code pour l'examen.*
 - **24/12/2026** – Fusion uniquement en Squash. *Raison : un commit par pull request, historique simple à lire.*
 - **24/12/2026** – Vérification automatique des tests reportée après la mise en place. *Raison : pas encore de code ni de tests à vérifier.*
+- **25/12/2026** – Si le dernier créneau dépasse l'heure de fin, le système avertit le professeur, qui choisit de le créer ou non. *Raison : le professeur garde la main sur son horaire.*
+- **26/12/2026** – Tailwind CSS pour le style, puis Angular Material pour certains éléments si besoin. *Raison : un seul outil à apprendre au départ, et on décore directement dans le HTML.*
 
 ---
 
@@ -138,6 +140,7 @@ Chaque ligne cochable correspond à une issue GitHub. Le numéro de règle renvo
 
 - Échanges de créneaux (règle 9) : à confirmer avec le professeur.
 - Adresses mail (règles 14 et 15) : adresses EPHEC uniquement, ou aussi celles d'autres écoles ?
+- Des champs comme : nom d'examen, description, local, lors de la création de créneaux ?
 
 ---
 

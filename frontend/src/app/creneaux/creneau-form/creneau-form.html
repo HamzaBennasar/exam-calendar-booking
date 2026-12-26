@@ -8,7 +8,6 @@
   @if (creneauForm.controls.date.touched && creneauForm.controls.date.invalid) {
     <p class="text-red-600 text-sm">La date est obligatoire.</p>
   }
-
   <label for="startTime">Heure de début</label>
   <input
     id="startTime"
@@ -18,6 +17,9 @@
   />
   @if (creneauForm.controls.startTime.touched && creneauForm.controls.startTime.invalid) {
     <p class="text-red-600 text-sm">L'heure de début est obligatoire.</p>
+  }
+  @if (creneauForm.controls.startTime.touched && creneauForm.hasError('startTimeInThePast')) {
+    <p class="text-red-600 text-sm">La date et l'heure de début est dans le passé.</p>
   }
 
   <label for="endTime">Heure de fin</label>
@@ -45,6 +47,9 @@
     <p class="text-red-600 text-sm">
       La durée de l'examen par étudiant doit être d'au moins 1 minute.
     </p>
+  }
+  @if (creneauForm.controls.examDuration.touched && creneauForm.hasError('durationTooLong')) {
+    <p class="text-red-600 text-sm">La durée de l'examen est trop longue.</p>
   }
   <button type="submit" class="bg-blue-600 text-white rounded p-2 hover:bg-blue-700 cursor-pointer">
     Créer
