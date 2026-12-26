@@ -1,4 +1,4 @@
 import { Routes } from '@angular/router';
-import {CreneauForm} from './creneaux/creneau-form/creneau-form'
+import { CreneauForm } from './creneaux/creneau-form/creneau-form';
 
-export const routes: Routes = [{path:'creneaux', component: CreneauForm}];
+export const routes: Routes = [{ path: 'creneaux', component: CreneauForm }];
