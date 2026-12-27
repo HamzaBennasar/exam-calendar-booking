@@ -19,7 +19,7 @@
     <p class="text-red-600 text-sm">L'heure de début est obligatoire.</p>
   }
   @if (creneauForm.controls.startTime.touched && creneauForm.hasError('startTimeInThePast')) {
-    <p class="text-red-600 text-sm">La date et l'heure de début est dans le passé.</p>
+    <p class="text-red-600 text-sm">La date et l'heure de début sont dans le passé.</p>
   }
 
   <label for="endTime">Heure de fin</label>
@@ -51,6 +51,18 @@
   @if (creneauForm.controls.examDuration.touched && creneauForm.hasError('durationTooLong')) {
     <p class="text-red-600 text-sm">La durée de l'examen est trop longue.</p>
   }
+
+  @if (creneauForm.valid) {
+    <p class="text-blue-600 text-sm">Cela créera {{ slotCount() }} créneaux</p>
+  }
+
+  @if (creneauForm.valid && remainingMinutes() > 0) {
+    <div class="flex items-center gap-2 my-4">
+      <label for="addExtraSlot">Ajouter un créneau de plus, qui dépassera l'heure de fin</label>
+      <input id="addExtraSlot" type="checkbox" formControlName="addExtraSlot" />
+    </div>
+  }
+
   <button type="submit" class="bg-blue-600 text-white rounded p-2 hover:bg-blue-700 cursor-pointer">
     Créer
   </button>

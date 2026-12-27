@@ -62,6 +62,7 @@ export class CreneauForm {
       startTime: new FormControl('', [Validators.required]),
       endTime: new FormControl('', [Validators.required]),
       examDuration: new FormControl(20, [Validators.required, Validators.min(1)]),
+      addExtraSlot: new FormControl(false),
     },
     [endTimeAfterStartTime, startNotInPast, durationFitsInRange],
   );
@@ -72,5 +73,35 @@ export class CreneauForm {
       return;
     }
     console.log(this.creneauForm.value);
+  }
+
+  availableMinutes(): number {
+    const startTime = this.creneauForm.controls.startTime.value;
+    const endTime = this.creneauForm.controls.endTime.value;
+    if (!startTime || !endTime) {
+      return 0;
+    }
+    return toMinutes(endTime) - toMinutes(startTime);
+  }
+  slotCount(): number {
+    const examDuration = this.creneauForm.controls.examDuration.value;
+    const addExtraSlot = this.creneauForm.controls.addExtraSlot.value;
+    if (!examDuration) {
+      return 0;
+    }
+    const creneauNumber = Math.floor(this.availableMinutes() / examDuration);
+    if (addExtraSlot && this.remainingMinutes()) {
+      return creneauNumber + 1;
+    }
+    return creneauNumber;
+  }
+
+  remainingMinutes(): number {
+    const examDuration = this.creneauForm.controls.examDuration.value;
+    if (!examDuration) {
+      return 0;
+    }
+    const remainingMinutes = this.availableMinutes() % examDuration;
+    return remainingMinutes;
   }
 }
