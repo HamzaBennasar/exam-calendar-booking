@@ -30,7 +30,6 @@ public class CreneauService {
     public List<Creneau> splitIntoSlots(NewCreneauDto request){
         List<Creneau> creneauList = new ArrayList<>();
         LocalTime slotStart = request.startTime();
-
         for(int i = 0; i < countSlots(request);i++){
             LocalTime slotEnd = slotStart.plusMinutes(request.examDuration());
             Creneau creneau = new Creneau(request.date(),slotStart,slotEnd);
