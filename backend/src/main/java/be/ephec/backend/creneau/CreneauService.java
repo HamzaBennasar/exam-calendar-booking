@@ -3,6 +3,7 @@ package be.ephec.backend.creneau;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -54,6 +55,9 @@ public class CreneauService {
         }
         if (request.examDuration() > availableMinutes(request)) {
             throw new InvalidCreneauException("Les minutes disponibles sont inférieures à la durée de l'examen.");
+        }
+        if (LocalDateTime.of(request.date(),request.startTime()).isBefore(LocalDateTime.now())){
+            throw new InvalidCreneauException("La date et l'heure de début doivent être dans le futur.");
         }
     }
 }
