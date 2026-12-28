@@ -1,5 +1,6 @@
 package be.ephec.backend.creneau;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,7 +17,7 @@ public class CreneauController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public List<Creneau> createCreneaux(@RequestBody NewCreneauDto request){
+    public List<Creneau> createCreneaux(@RequestBody @Valid NewCreneauDto request){
         return creneauService.createCreneaux(request);
     }
 

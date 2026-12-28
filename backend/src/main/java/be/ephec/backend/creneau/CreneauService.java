@@ -15,14 +15,18 @@ public class CreneauService {
         this.creneauRepository = creneauRepository;
     }
 
-    public long countSlots(NewCreneauDto request){
+    public long availableMinutes(NewCreneauDto request) {
+        return Duration.between(request.startTime(), request.endTime()).toMinutes();
+    }
+
+    public long countSlots(NewCreneauDto request) {
         long examDuration = request.examDuration();
-        long availableMinutes = Duration.between(request.startTime(),request.endTime()).toMinutes();
+        long availableMinutes = availableMinutes(request);
         long slotCount = availableMinutes / examDuration;
         long remainingMinutes = availableMinutes % examDuration;
 
-        if(request.addExtraSlot() && remainingMinutes>0){
-            return slotCount +1;
+        if (request.addExtraSlot() && remainingMinutes > 0) {
+            return slotCount + 1;
         }
         return slotCount;
     }
@@ -40,7 +44,16 @@ public class CreneauService {
     }
 
     public List<Creneau> createCreneaux(NewCreneauDto request){
+        validate(request);
         return creneauRepository.saveAll(splitIntoSlots(request));
     }
 
+    public void validate(NewCreneauDto request) {
+        if (!request.endTime().isAfter(request.startTime())) {
+            throw new InvalidCreneauException("L'heure de début doit précéder l'heure de fin.");
+        }
+        if (request.examDuration() > availableMinutes(request)) {
+            throw new InvalidCreneauException("Les minutes disponibles sont inférieures à la durée de l'examen.");
+        }
+    }
 }
