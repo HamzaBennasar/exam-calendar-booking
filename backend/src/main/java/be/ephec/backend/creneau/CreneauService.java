@@ -60,6 +60,11 @@ public class CreneauService {
             throw new InvalidCreneauException("La date et l'heure de début doivent être dans le futur.");
         }
         LocalTime actualEndTime = request.startTime().plusMinutes(countSlots(request)*request.examDuration());
+
+        if(actualEndTime.isBefore(request.startTime())){
+            throw new InvalidCreneauException("Les créneaux doivent se terminer avant minuit.");
+        }
+
         boolean overlaps = creneauRepository.existsByDateAndStartTimeLessThanAndEndTimeGreaterThan
                 (request.date(),actualEndTime,request.startTime());
         if(overlaps){

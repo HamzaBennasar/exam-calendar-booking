@@ -115,4 +115,16 @@ public class CreneauServiceTest {
                 .isInstanceOf(InvalidCreneauException.class)
                 .hasMessage("Il existe un conflit avec un autre créneau.");
     }
+
+    @Test
+    void should_refuse_when_slots_reach_midnight(){
+        NewCreneauDto request = new NewCreneauDto(LocalDate.of(2030,6,9),
+                LocalTime.of(23,0), LocalTime.of(23,50),
+                20,true);
+
+        assertThatThrownBy(() -> creneauService.validate(request))
+                .isInstanceOf(InvalidCreneauException.class)
+                .hasMessage("Les créneaux doivent se terminer avant minuit.");
+
+    }
 }
