@@ -66,4 +66,11 @@
   <button type="submit" class="bg-blue-600 text-white rounded p-2 hover:bg-blue-700 cursor-pointer">
     Créer
   </button>
+
+  @if (successMessage()) {
+    <p class="text-green-600">{{ successMessage() }}</p>
+  }
+  @if (errorMessage()) {
+    <p class="text-red-600">{{ errorMessage() }}</p>
+  }
 </form>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   FormGroup,
   FormControl,
@@ -7,6 +7,8 @@ import {
   AbstractControl,
   ValidationErrors,
 } from '@angular/forms';
+import { CreneauApi } from '../creneau-api';
+import { NewCreneauRequest } from '../new-creneau-request';
 
 function toMinutes(time: string): number {
   const timeSplit = time.split(':');
@@ -56,6 +58,9 @@ function durationFitsInRange(group: AbstractControl): ValidationErrors | null {
   templateUrl: './creneau-form.html',
 })
 export class CreneauForm {
+  private creneauApi = inject(CreneauApi);
+  successMessage = signal('');
+  errorMessage = signal('');
   creneauForm = new FormGroup(
     {
       date: new FormControl('', [Validators.required]),
@@ -68,11 +73,19 @@ export class CreneauForm {
   );
 
   createCreneau() {
+    this.successMessage.set('');
+    this.errorMessage.set('');
     if (this.creneauForm.invalid) {
       this.creneauForm.markAllAsTouched();
       return;
     }
-    console.log(this.creneauForm.value);
+
+    const request = this.creneauForm.getRawValue() as NewCreneauRequest;
+
+    this.creneauApi.createCreneau(request).subscribe({
+      next: () => this.successMessage.set('Créneaux créés.'),
+      error: (err) => this.errorMessage.set(err.error.detail),
+    });
   }
 
   availableMinutes(): number {
