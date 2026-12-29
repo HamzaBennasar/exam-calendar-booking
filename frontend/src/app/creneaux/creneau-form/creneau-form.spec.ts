@@ -1,13 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CreneauForm } from './creneau-form';
+import { CreneauApi } from '../creneau-api';
+import { of, throwError } from 'rxjs';
 
 describe('CreneauForm', () => {
+  const creneauApi = { createCreneau: vi.fn() };
   let component: CreneauForm;
   let fixture: ComponentFixture<CreneauForm>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CreneauForm],
+      providers: [{ provide: CreneauApi, useValue: creneauApi }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CreneauForm);
@@ -52,5 +56,33 @@ describe('CreneauForm', () => {
       examDuration: 20,
     });
     expect(component.creneauForm.hasError('startTimeInThePast')).toBe(true);
+  });
+
+  it('should show success message when slot is created', () => {
+    creneauApi.createCreneau.mockReturnValue(of(undefined));
+    component.creneauForm.patchValue({
+      date: '2030-06-09',
+      startTime: '18:00',
+      endTime: '21:00',
+      examDuration: 20,
+      addExtraSlot: false,
+    });
+    component.createCreneau();
+    expect(component.successMessage()).toBe('Créneaux créés.');
+  });
+
+  it('should show error message when back refuses', () => {
+    creneauApi.createCreneau.mockReturnValue(
+      throwError(() => ({ error: { detail: 'Il existe un conflit avec un autre créneau.' } })),
+    );
+    component.creneauForm.patchValue({
+      date: '2030-06-09',
+      startTime: '18:00',
+      endTime: '21:00',
+      examDuration: 20,
+      addExtraSlot: false,
+    });
+    component.createCreneau();
+    expect(component.errorMessage()).toBe('Il existe un conflit avec un autre créneau.');
   });
 });
