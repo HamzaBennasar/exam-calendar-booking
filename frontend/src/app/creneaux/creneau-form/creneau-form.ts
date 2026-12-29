@@ -84,7 +84,10 @@ export class CreneauForm {
 
     this.creneauApi.createCreneau(request).subscribe({
       next: () => this.successMessage.set('Créneaux créés.'),
-      error: (err) => this.errorMessage.set(err.error.detail),
+      error: (err) =>
+        this.errorMessage.set(
+          err.error?.detail ?? 'Le serveur ne répond pas. Réessayez plus tard.',
+        ),
     });
   }
 
