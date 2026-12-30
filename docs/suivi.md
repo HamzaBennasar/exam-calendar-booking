@@ -23,7 +23,7 @@ L'avancement détaillé des tâches se trouve aussi dans les issues et les miles
 
 **Sprint en cours :** sprint 1.
 
-**Prochaine action :** Créer un créneau.
+**Prochaine action :** Afficher la liste des créneaux.
 
 ---
 
@@ -37,7 +37,7 @@ Chaque ligne cochable correspond à une issue GitHub. Le numéro de règle renvo
 
 - [X] Mettre en place le projet (front + back) — Qui : Adem
 - [X] Ajouter la vérification automatique des tests (GitHub Actions), puis activer « Require status checks to pass » sur `main` — Qui : Hamza
-- [ ] Créer un créneau (règles 4, 5) — Qui : Hamza
+- [X] Créer un créneau (règles 4, 5) — Qui : Hamza
 - [ ] Afficher la liste des créneaux — Qui :
 
 ### Sprint 2 – A. Créneaux (P1)
@@ -114,6 +114,9 @@ Chaque ligne cochable correspond à une issue GitHub. Le numéro de règle renvo
 À compléter à la fin de chaque sprint : données (entités, champs) et adresses d'API.
 
 - A. Créneaux :
+    - Entité `Creneau` : `id`, `date`, `startTime`, `endTime`.
+    - `POST /api/creneaux` : crée les créneaux d'une plage. Reçoit `date`, `startTime`, `endTime`, `examDuration`, `addExtraSlot`. Renvoie 201 avec la liste créée, ou 400 avec le message d'erreur dans `detail`.
+    - Front : service `CreneauApi`, à compléter pour les autres appels sur les créneaux.
 - B. Comptes :
 - C. Session :
 - D. Préférences :
@@ -131,6 +134,13 @@ Chaque ligne cochable correspond à une issue GitHub. Le numéro de règle renvo
 - **24/12/2026** – `main` protégée : pull request obligatoire, 2 approbations, approbations annulées si le code change, conversations résolues avant fusion. *Raison : chacun doit relire et comprendre tout le code pour l'examen.*
 - **24/12/2026** – Fusion uniquement en Squash. *Raison : un commit par pull request, historique simple à lire.*
 - **24/12/2026** – Vérification automatique des tests reportée après la mise en place. *Raison : pas encore de code ni de tests à vérifier.*
+- **25/12/2026** – Si le dernier créneau dépasse l'heure de fin, le système avertit le professeur, qui choisit de le créer ou non. *Raison : le professeur garde la main sur son horaire.*
+- **26/12/2026** – Tailwind CSS pour le style, puis Angular Material pour certains éléments si besoin. *Raison : un seul outil à apprendre au départ, et on décore directement dans le HTML.*
+- **27/12/2026** – Le back découpe la plage en créneaux, le front affiche seulement le nombre prévu. *Raison : les règles restent à un seul endroit sûr.*
+- **27/12/2026** – Le créneau en plus se choisit avec une case à cocher. Fenêtre Oui/Non en bonus. *Raison : plus simple à réaliser.*
+- **28/12/2026** – Les règles sont vérifiées dans le front et dans le back. *Raison : le front aide le professeur tout de suite, le back protège les données.*
+- **29/12/2026** – Les créneaux qui se chevauchent ou dépassent minuit sont refusés. *Raison : éviter les conflits et les heures incohérentes.*
+- **29/12/2026** – Le service Angular qui appelle le back est écrit à la main. *Raison : une seule adresse à appeler pour l'instant, à revoir si leur nombre augmente.*
 
 ---
 
@@ -138,6 +148,14 @@ Chaque ligne cochable correspond à une issue GitHub. Le numéro de règle renvo
 
 - Échanges de créneaux (règle 9) : à confirmer avec le professeur.
 - Adresses mail (règles 14 et 15) : adresses EPHEC uniquement, ou aussi celles d'autres écoles ?
+- Des champs comme : nom d'examen, description, local, lors de la création de créneaux ?
+
+---
+
+## À améliorer plus tard
+
+- Afficher « 9 créneaux créés », avec le nombre renvoyé par le back.
+- Message plus clair quand le back refuse un champ vide ou incorrect.
 
 ---
 

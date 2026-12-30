@@ -152,6 +152,27 @@ _À compléter_
 
 > 🎯 Où sont validées les données entrantes (Bean Validation, service…) ? Comment une exception métier devient-elle une
 > réponse HTTP (ex. `@RestControllerAdvice`) ?
+> Les données sont vérifiées à trois endroits :
+
+> **📝 Brouillon** : notes prises pendant le sprint 1, à remettre au propre avant la remise.
+
+1. **Front** (validateurs du formulaire) : le professeur voit l'erreur tout de suite.
+2. **Controller** (`@Valid` et annotations de `NewCreneauDto`) : les champs sont présents et ont une valeur possible.
+3. **Service** (`CreneauService.validate`) : les règles de l'application.
+
+Règles pour la création de créneaux :
+
+| Règle | Front | Back |
+|---|---|---|
+| Date et heures obligatoires | oui | `@NotNull` |
+| Durée d'au moins 1 minute | oui | `@Min(1)` |
+| Fin après le début | oui | service |
+| Durée pas plus longue que la plage | oui | service |
+| Début pas dans le passé | oui | service (et `@FutureOrPresent` sur la date) |
+| Créneaux terminés avant minuit | non | service |
+| Pas de chevauchement avec un créneau existant | non | service, avec la base de données |
+
+Quand une règle du service n'est pas respectée, il lance une `InvalidCreneauException`. `GlobalExceptionHandler` (`@RestControllerAdvice`) la transforme en réponse 400 au format `ProblemDetail`. Le front affiche le message reçu dans `detail`.
 
 _À compléter_
 

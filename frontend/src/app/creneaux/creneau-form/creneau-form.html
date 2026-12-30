@@ -1,0 +1,76 @@
+<form
+  [formGroup]="creneauForm"
+  class="flex flex-col gap-4 mx-auto max-w-md p-4"
+  (ngSubmit)="createCreneau()"
+>
+  <label for="date">Date</label>
+  <input id="date" type="date" class="border border-gray-300 rounded p-2" formControlName="date" />
+  @if (creneauForm.controls.date.touched && creneauForm.controls.date.invalid) {
+    <p class="text-red-600 text-sm">La date est obligatoire.</p>
+  }
+  <label for="startTime">Heure de début</label>
+  <input
+    id="startTime"
+    type="time"
+    class="border border-gray-300 rounded p-2"
+    formControlName="startTime"
+  />
+  @if (creneauForm.controls.startTime.touched && creneauForm.controls.startTime.invalid) {
+    <p class="text-red-600 text-sm">L'heure de début est obligatoire.</p>
+  }
+  @if (creneauForm.controls.startTime.touched && creneauForm.hasError('startTimeInThePast')) {
+    <p class="text-red-600 text-sm">La date et l'heure de début sont dans le passé.</p>
+  }
+
+  <label for="endTime">Heure de fin</label>
+  <input
+    id="endTime"
+    type="time"
+    class="border border-gray-300 rounded p-2"
+    formControlName="endTime"
+  />
+  @if (creneauForm.controls.endTime.touched && creneauForm.controls.endTime.invalid) {
+    <p class="text-red-600 text-sm">L'heure de fin est obligatoire.</p>
+  }
+  @if (creneauForm.hasError('endTimeNotAfterStartTime') && creneauForm.controls.endTime.touched) {
+    <p class="text-red-600 text-sm">L'heure de fin doit être après l'heure de début.</p>
+  }
+
+  <label for="examDuration">Durée d'examen par étudiant (en minutes)</label>
+  <input
+    id="examDuration"
+    type="number"
+    class="border border-gray-300 rounded p-2"
+    formControlName="examDuration"
+  />
+  @if (creneauForm.controls.examDuration.touched && creneauForm.controls.examDuration.invalid) {
+    <p class="text-red-600 text-sm">
+      La durée de l'examen par étudiant doit être d'au moins 1 minute.
+    </p>
+  }
+  @if (creneauForm.controls.examDuration.touched && creneauForm.hasError('durationTooLong')) {
+    <p class="text-red-600 text-sm">La durée de l'examen est trop longue.</p>
+  }
+
+  @if (creneauForm.valid) {
+    <p class="text-blue-600 text-sm">Cela créera {{ slotCount() }} créneau(x)</p>
+  }
+
+  @if (creneauForm.valid && remainingMinutes() > 0) {
+    <div class="flex items-center gap-2 my-4">
+      <label for="addExtraSlot">Ajouter un créneau de plus, qui dépassera l'heure de fin</label>
+      <input id="addExtraSlot" type="checkbox" formControlName="addExtraSlot" />
+    </div>
+  }
+
+  <button type="submit" class="bg-blue-600 text-white rounded p-2 hover:bg-blue-700 cursor-pointer">
+    Créer
+  </button>
+
+  @if (successMessage()) {
+    <p class="text-green-600">{{ successMessage() }}</p>
+  }
+  @if (errorMessage()) {
+    <p class="text-red-600">{{ errorMessage() }}</p>
+  }
+</form>

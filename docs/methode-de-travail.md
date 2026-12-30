@@ -15,8 +15,8 @@ Une feature contient plusieurs issues, réparties dans un ou plusieurs sprints.
 ## Déroulement d’un sprint
 
 1. Cadrer : ce que le sprint doit faire et les données nécessaires.
-2. Coder le back, puis le front.
-3. Tester le back et le front.
+2. Coder le front, puis le back.
+3. Tester le front et le back.
 4. Mettre à jour le dossier d’architecture et le suivi.
 
 Un sprint est fini quand :
