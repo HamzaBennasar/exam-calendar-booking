@@ -8,6 +8,6 @@ import java.util.UUID;
 
 public interface CreneauRepository extends JpaRepository<Creneau, UUID> {
 
-    boolean existsByDateAndStartTimeLessThanAndEndTimeGreaterThan(LocalDate date, LocalTime newStartTime, LocalTime newEndTime);
+    boolean existsByDateAndStartTimeLessThanAndEndTimeGreaterThan(LocalDate date, LocalTime newEndTime, LocalTime newStartTime);
 
 }
