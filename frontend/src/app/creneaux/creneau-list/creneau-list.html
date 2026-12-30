@@ -1,0 +1,7 @@
+<h1>Liste des créneaux</h1>
+
+<ul>
+  @for (creneau of creneaux(); track creneau.id) {
+    <li>{{ creneau.date }} de {{ creneau.startTime }} à {{ creneau.endTime }}</li>
+  }
+</ul>
