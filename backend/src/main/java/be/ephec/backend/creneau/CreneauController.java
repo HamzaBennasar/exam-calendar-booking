@@ -15,6 +15,11 @@ public class CreneauController {
         this.creneauService = creneauService;
     }
 
+    @GetMapping
+    public List<Creneau> getCreneaux() {
+        return creneauService.getCreneaux();
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public List<Creneau> createCreneaux(@RequestBody @Valid NewCreneauDto request){

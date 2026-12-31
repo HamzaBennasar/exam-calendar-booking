@@ -16,6 +16,10 @@ public class CreneauService {
         this.creneauRepository = creneauRepository;
     }
 
+    public List<Creneau> getCreneaux() {
+        return creneauRepository.findAllByOrderByDateAscStartTimeAsc();
+    }
+
     public long availableMinutes(NewCreneauDto request) {
         return Duration.between(request.startTime(), request.endTime()).toMinutes();
     }
