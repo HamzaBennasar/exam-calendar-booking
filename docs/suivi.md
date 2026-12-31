@@ -23,7 +23,7 @@ L'avancement détaillé des tâches se trouve aussi dans les issues et les miles
 
 **Sprint en cours :** sprint 1.
 
-**Prochaine action :** Afficher la liste des créneaux.
+**Prochaine action :** Faire la rétrospective du sprint 1, puis commencer le sprint 2.
 
 ---
 
@@ -38,7 +38,7 @@ Chaque ligne cochable correspond à une issue GitHub. Le numéro de règle renvo
 - [X] Mettre en place le projet (front + back) — Qui : Adem
 - [X] Ajouter la vérification automatique des tests (GitHub Actions), puis activer « Require status checks to pass » sur `main` — Qui : Hamza
 - [X] Créer un créneau (règles 4, 5) — Qui : Hamza
-- [ ] Afficher la liste des créneaux — Qui :
+- [X] Afficher la liste des créneaux — Qui : Ismail
 
 ### Sprint 2 – A. Créneaux (P1)
 État : à faire · Besoin du sprint 1
@@ -116,6 +116,7 @@ Chaque ligne cochable correspond à une issue GitHub. Le numéro de règle renvo
 - A. Créneaux :
     - Entité `Creneau` : `id`, `date`, `startTime`, `endTime`.
     - `POST /api/creneaux` : crée les créneaux d'une plage. Reçoit `date`, `startTime`, `endTime`, `examDuration`, `addExtraSlot`. Renvoie 201 avec la liste créée, ou 400 avec le message d'erreur dans `detail`.
+    - `GET /api/creneaux` : renvoie 200 avec tous les créneaux, triés par date puis par heure de début. La liste est vide s'il n'y en a aucun.
     - Front : service `CreneauApi`, à compléter pour les autres appels sur les créneaux.
 - B. Comptes :
 - C. Session :
@@ -141,6 +142,7 @@ Chaque ligne cochable correspond à une issue GitHub. Le numéro de règle renvo
 - **28/12/2026** – Les règles sont vérifiées dans le front et dans le back. *Raison : le front aide le professeur tout de suite, le back protège les données.*
 - **29/12/2026** – Les créneaux qui se chevauchent ou dépassent minuit sont refusés. *Raison : éviter les conflits et les heures incohérentes.*
 - **29/12/2026** – Le service Angular qui appelle le back est écrit à la main. *Raison : une seule adresse à appeler pour l'instant, à revoir si leur nombre augmente.*
+- **31/12/2026** – Les créneaux sont triés par le back, pas par le front. *Raison : l'ordre est le même pour toutes les pages qui utiliseront cette liste.*
 
 ---
 
