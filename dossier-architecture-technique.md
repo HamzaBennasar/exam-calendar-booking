@@ -204,10 +204,10 @@ _À compléter_
 
 > 🎯 Liste des routes principales et protections éventuelles (guards).
 
-| Route | Composant | Protégée ? |
-|-------|-----------|------------|
-| `/`   |           |            |
-|       |           |            |
+| Route | Composant     | Protégée ? |
+|-------|---------------|------------|
+| `/creneaux`       | `CreneauForm` | Non        |
+| `/creneaux/liste` | `CreneauList` | Non        |
 
 ---
 
